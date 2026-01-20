@@ -89,6 +89,7 @@ class Radio {
 		check.ImageRectSize = new Vector2(36, 36);
 		check.Position = new UDim2(0.5, 0, 0.5, 0);
 		check.Size = new UDim2(0.75, 0, 0.75, 0);
+		check.ImageColor3 = Color3.fromRGB(211, 211, 211);
 		check.Parent = button;
 
 		this.button = button;
@@ -168,7 +169,7 @@ class Radio {
 
 		if (this.isChecked === false) {
 			const { check } = this;
-			check.ImageColor3 = isLightTheme ? Color3.fromRGB(0, 0, 0) : Color3.fromRGB(255, 255, 255);
+			check.ImageColor3 = isLightTheme ? Color3.fromRGB(211, 211, 211) : Color3.fromRGB(255, 255, 255);
 			check.ImageTransparency = isLightTheme ? (this.isDisabled ? 0.74 : 0.46) : this.isDisabled ? 0.7 : 0.3;
 		}
 	}
