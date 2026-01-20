@@ -37,7 +37,7 @@ export = class Feedback {
 		this.feedbackScreen = feedbackScreen;
 		Feedback.currentFeedback = this;
 
-		delay(5, () => {
+		task.delay(5, () => {
 			if (Feedback.currentFeedback === this) {
 				feedbackScreen.Destroy();
 				Feedback.currentFeedback = undefined;

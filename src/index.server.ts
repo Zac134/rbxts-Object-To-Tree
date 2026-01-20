@@ -7,12 +7,11 @@ import { PLUGIN_NAME, OPTIONS, ICON_ID, DEFAULT_SETTING, IO_SERVE_URL, PLUGIN_DE
 import Radio from "radio";
 import generateOptions from "generateTree";
 import Feedback from "feedback";
-import { delay } from "@rbxts/delay-spawn-wait";
 
 const HttpService = game.GetService("HttpService");
 const Selection = game.GetService("Selection");
 
-delay(1, () => {
+task.delay(1, () => {
 	const widgetSize = new Vector2(227, 232); // new Vector2(224, 248);
 	const DockWidget = plugin.CreateDockWidgetPluginGui(
 		PLUGIN_NAME,
@@ -26,8 +25,8 @@ delay(1, () => {
 			widgetSize.Y,
 		),
 	);
-	DockWidget.Title = DockWidget.Name = "rbxts-object-to-tree";
-	delay(0, () => (DockWidget.Enabled = false));
+	DockWidget.Name = "rbxts-object-to-tree";
+	task.defer(() => (DockWidget.Enabled = false));
 
 	const Background = new Instance("Frame");
 	Background.AnchorPoint = new Vector2(0.5, 0);
@@ -202,8 +201,8 @@ delay(1, () => {
 
 	/** tests to see if io-serve is available */
 	function isIoServeAvailable() {
-		const result = opcall(() => HttpService.RequestAsync({ Url: IO_SERVE_URL, Method: "HEAD" }));
-		return result.success && result.value.StatusCode === 200;
+		const [success, result] = pcall(() => HttpService.RequestAsync({ Url: IO_SERVE_URL, Method: "HEAD" }));
+		return success && result.StatusCode === 200;
 	}
 
 	let generating = false;

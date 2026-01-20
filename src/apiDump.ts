@@ -11,19 +11,19 @@ export = function () {
 	} else {
 		new Feedback("Fetching API data...");
 		// alternative "https://anaminus.github.io/rbx/json/api/latest.json"
-		const request = opcall(() =>
+		const [requestSuccess, requestResult] = pcall(() =>
 			HttpService.GetAsync(
 				"https://raw.githubusercontent.com/CloneTrooper1019/Roblox-Client-Watch/roblox/API-Dump.json",
 			),
 		);
 
-		if (request.success) {
-			const apiRequest = opcall(() => HttpService.JSONDecode(request.value) as ApiDump);
+		if (requestSuccess) {
+			const [decodeSuccess, decodeResult] = pcall(() => HttpService.JSONDecode(requestResult) as ApiDump);
 
-			if (apiRequest.success) {
+			if (decodeSuccess) {
 				const dumpMap = new Map<string, ApiClass>();
 
-				for (const rbxClass of apiRequest.value.Classes) {
+				for (const rbxClass of decodeResult.Classes) {
 					const superclass = dumpMap.get(rbxClass.Superclass);
 					if (superclass) {
 						for (const rbxMember of superclass.Members) {

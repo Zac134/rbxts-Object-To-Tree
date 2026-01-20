@@ -146,11 +146,11 @@ function getValidName(desiredName: string, parent: Instance) {
 
 /** Publishes a slice of a string, which should be maximum 19_999 characters */
 function publishSlice(name: string, slice: string, parent: Instance) {
-	const script = new Instance("Script");
-	script.Source = slice;
-	script.Name = getValidName(name, parent);
-	script.Parent = parent;
-	return script;
+	const scriptInstance = new Instance("Script");
+	scriptInstance.Source = slice;
+	scriptInstance.Name = getValidName(name, parent);
+	scriptInstance.Parent = parent;
+	return scriptInstance;
 }
 
 /** Writes output to Script objects inside of Lighting */
@@ -290,11 +290,11 @@ function getDefaultPropertyOfInstanceType<
 >(className: T, property: P): CreatableInstances[T][P] {
 	let defaultObj = defaultObjects[className];
 	if (!defaultObj) {
-		const attempt = opcall(() => new Instance(className));
-		if (attempt.success) {
-			defaultObjects[className] = defaultObj = attempt.value;
+		const [success, result] = pcall(() => new Instance(className));
+		if (success) {
+			defaultObjects[className] = defaultObj = result;
 		} else {
-			error(attempt.error);
+			error(tostring(result));
 		}
 	}
 	return defaultObj[property];

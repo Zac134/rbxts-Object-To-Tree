@@ -156,7 +156,7 @@ class Radio {
 			this.setTheme("Light");
 		}
 
-		delay(0.5, () => this.setChecked(this.isChecked));
+		task.delay(0.5, () => this.setChecked(this.isChecked));
 	}
 
 	public getTheme() {
