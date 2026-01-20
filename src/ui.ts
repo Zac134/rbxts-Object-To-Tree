@@ -32,9 +32,9 @@ export function createPluginUI(parent: DockWidgetPluginGui): PluginUI {
 	BackImage.AnchorPoint = new Vector2(0.5, 0.5);
 	BackImage.BackgroundTransparency = 1;
 	BackImage.Image = "rbxassetid://3561078226";
-	BackImage.ImageTransparency = 0.65;
+	BackImage.ImageTransparency = 0.9;
 	BackImage.Name = "BackImage";
-	BackImage.Position = new UDim2(0.5, 0, 0.2, 0);
+	BackImage.Position = new UDim2(0.5, 0, 0.5, 0);
 	BackImage.Size = new UDim2(0, 135, 0, 135);
 	BackImage.ZIndex = 0;
 	BackImage.Parent = Background;
